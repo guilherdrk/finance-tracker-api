@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\WithFaker;
-use Tests\TestCase;
 use App\Enums\BillingType;
 use App\Enums\PaymentMethod;
 use App\Enums\TransactionStatus;
@@ -16,6 +13,8 @@ use App\Models\RecurringBill;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Database\QueryException;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
 
 class FinancialModelsTest extends TestCase
 {
@@ -80,7 +79,6 @@ class FinancialModelsTest extends TestCase
         $category->delete();
     }
 
-    
     public function test_deleting_recurring_bill_sets_transactions_recurring_bill_id_to_null(): void
     {
         // Arrange: crie $user, $category (Expense), $bill (Variable) e $transaction vinculada aos 3
@@ -107,7 +105,4 @@ class FinancialModelsTest extends TestCase
         $transaction->refresh();
         $this->assertNull($transaction->recurring_bill_id);
     }
-
-    
 }
-

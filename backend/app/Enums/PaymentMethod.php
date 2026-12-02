@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 declare(strict_types=1);
 
@@ -11,4 +11,3 @@ enum PaymentMethod: string
     case Cash = 'cash';
     case Credit = 'credit';
 }
-
