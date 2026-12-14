@@ -11,6 +11,19 @@ services:
     networks:
       - finance_network
 
+  queue:
+    build:
+      context: ./docker/php
+    container_name: finance_queue
+    command: php artisan queue:work --sleep=3 --tries=3
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - finance_network
+
   nginx:
     image: nginx:alpine
     container_name: finance_nginx
